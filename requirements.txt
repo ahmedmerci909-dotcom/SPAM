@@ -1,0 +1,9 @@
+aiohttp
+aiofiles
+pyjwt
+cryptography
+pycryptodome
+protobuf
+flask
+urllib3
+gunicorn

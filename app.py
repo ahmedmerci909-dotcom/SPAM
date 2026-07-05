@@ -15,16 +15,21 @@ import random
 from Crypto.Cipher import AES
 from Crypto.Util.Padding import pad, unpad
 from google.protobuf.timestamp_pb2 import Timestamp
-from google.protobuf import descriptor as _descriptor
-from google.protobuf import descriptor_pool as _descriptor_pool
-from google.protobuf import symbol_database as _symbol_database
-from google.protobuf.internal import builder as _builder
-from protobuf_decoder.protobuf_decoder import Parser
 from flask import Flask, request, jsonify
 
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+# ===== تعريف Parser مؤقت =====
+class Parser:
+    def parse(self, data):
+        return []
+    def _decode_varint(self, data, i):
+        return 0, i
+    def _parse_protobuf(self, data):
+        return []
+# =============================
 
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 app = Flask(__name__)
+# ... باقي الكود كما هو ...
 
 AES_KEY = bytes([89, 103, 38, 116, 99, 37, 68, 69, 117, 104, 54, 37, 90, 99, 94, 56])
 AES_IV = bytes([54, 111, 121, 90, 68, 114, 50, 50, 69, 51, 121, 99, 104, 106, 77, 37])
